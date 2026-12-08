@@ -52,13 +52,13 @@ ignore = [".git"]
 [[pc]]
 name   = "a"
 local  = "~/a"
-backup = "${BS_LAB:-user@lab}:Docs/a"
+remote = "${BS_LAB:-user@lab}:Docs/a"
 ignore = ["*.tmp"]
 
 [[lab]]
 name   = "win"
 local  = "/mnt/win/"
-backup = "~/B"
+remote = "~/B"
 `
 
 func TestConfigPerMachine(t *testing.T) {
@@ -120,9 +120,9 @@ func TestRepoConfigLoads(t *testing.T) {
 func TestConfigUnknownKeys(t *testing.T) {
 	t.Setenv("BSYNC_SELF", "pc")
 	for name, body := range map[string]string{
-		"typo in my tab":      "[[pc]]\nname='a'\nlocl='~/a'\nbackup='~/b'\n",
-		"typo in other's tab": "[[pc]]\nname='a'\nlocal='~/a'\nbackup='~/b'\n[[lab]]\nname='x'\nbakup='y'\n",
-		"unknown top level":   "editor='vim'\n[[pc]]\nname='a'\nlocal='~/a'\nbackup='~/b'\n",
+		"typo in my tab":      "[[pc]]\nname='a'\nlocl='~/a'\nremote='~/b'\n",
+		"typo in other's tab": "[[pc]]\nname='a'\nlocal='~/a'\nremote='~/b'\n[[lab]]\nname='x'\nremte='y'\n",
+		"unknown top level":   "editor='vim'\n[[pc]]\nname='a'\nlocal='~/a'\nremote='~/b'\n",
 	} {
 		p := filepath.Join(t.TempDir(), "c.toml")
 		os.WriteFile(p, []byte(body), 0o644)

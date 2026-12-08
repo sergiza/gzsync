@@ -216,7 +216,7 @@ func (it *Item) Action() string {
 	switch it.Choice {
 	case Local:
 		if it.L == nil {
-			return "del backup"
+			return "del remote"
 		}
 		return "push"
 	case Remote:
@@ -328,7 +328,7 @@ func scanBackup(b Backup) ScanResult {
 	case len(L) == 0 && len(R) > 0:
 		res.Warn = "local side is EMPTY (not mounted?) — no picks, bulk keys disabled"
 	case len(R) == 0 && len(L) > 0:
-		res.Warn = "backup side is EMPTY — no picks, bulk keys disabled"
+		res.Warn = "remote side is EMPTY — no picks, bulk keys disabled"
 	}
 	if res.Warn != "" {
 		for _, it := range res.Items {

@@ -23,9 +23,9 @@ mkdir -p ~/.config/bsync && curl -o ~/.config/bsync/config.toml \
 | keep | |
 |---|---|
 | `h` `←` | keep **local** |
-| `l` `→` | keep **backup** |
+| `l` `→` | keep **remote** |
 | `H` `shift+←` | keep ALL **local** |
-| `L` `shift+→` | keep ALL **backup** |
+| `L` `shift+→` | keep ALL **remote** |
 
 | mark | |
 |---|---|

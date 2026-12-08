@@ -250,7 +250,7 @@ func sideTable(rows [2][][2]string, has [2]bool, width int, header bool) string 
 		hdr += pad("", colW)
 	}
 	if has[1] {
-		hdr += magenta.Render("BACKUP")
+		hdr += magenta.Render("REMOTE")
 	}
 	if header {
 		sb.WriteString(hdr + "\n")

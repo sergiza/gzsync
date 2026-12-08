@@ -13,7 +13,7 @@ import (
 type Backup struct {
 	Name       string   `toml:"name"`
 	LocalSpec  string   `toml:"local"`
-	BackupSpec string   `toml:"backup"` // "user@host:path" or a local path
+	RemoteSpec string   `toml:"remote"` // "user@host:path" or a local path
 	Ignore     []string `toml:"ignore"`
 
 	Src, Dst Endpoint `toml:"-"`
@@ -189,15 +189,15 @@ func loadConfig(path string) (*Config, error) {
 	for i := range c.Backups {
 		b := &c.Backups[i]
 		b.Ignore = append(append([]string{}, c.Ignore...), b.Ignore...)
-		fields := []*string{&b.Name, &b.LocalSpec, &b.BackupSpec}
+		fields := []*string{&b.Name, &b.LocalSpec, &b.RemoteSpec}
 		for j := range b.Ignore {
 			fields = append(fields, &b.Ignore[j])
 		}
 		if err := expandAll(fields...); err != nil {
 			return nil, fmt.Errorf("[[%s]] #%d: %w", c.Self, i+1, err)
 		}
-		if b.Name == "" || b.LocalSpec == "" || b.BackupSpec == "" {
-			return nil, fmt.Errorf("[[%s]] #%d: name, local and backup are required", c.Self, i+1)
+		if b.Name == "" || b.LocalSpec == "" || b.RemoteSpec == "" {
+			return nil, fmt.Errorf("[[%s]] #%d: name, local and remote are required", c.Self, i+1)
 		}
 		if strings.ContainsAny(b.Name, "/\\") || seen[b.Name] {
 			return nil, fmt.Errorf("tab %q: name must be unique and contain no slashes", b.Name)
@@ -208,8 +208,8 @@ func loadConfig(path string) (*Config, error) {
 			return nil, err
 		}
 		b.Src = Endpoint{Host: c.Self, Path: lp}
-		if b.Dst, err = parseBackup(b.BackupSpec, c.Self); err != nil {
-			return nil, fmt.Errorf("tab %q: backup %w", b.Name, err)
+		if b.Dst, err = parseBackup(b.RemoteSpec, c.Self); err != nil {
+			return nil, fmt.Errorf("tab %q: remote %w", b.Name, err)
 		}
 	}
 	if len(c.Backups) == 0 {

@@ -54,7 +54,7 @@ func buildPreview(b Backup, it Item, width, height int) (string, []job) {
 	var sb strings.Builder
 	sb.WriteString(bold.Render(wrapPath(it.Path, width)) + "\n\n")
 	sb.WriteString(entryLine("local", b.Src.Host, it.L, it.Newer() == Local) + "\n")
-	sb.WriteString(entryLine("backup", b.Dst.Host, it.R, it.Newer() == Remote) + "\n")
+	sb.WriteString(entryLine("remote", b.Dst.Host, it.R, it.Newer() == Remote) + "\n")
 	if it.L != nil && it.R != nil && it.Newer() == None {
 		sb.WriteString(red.Render("same date, different size — pick a side yourself") + "\n")
 	}
@@ -104,7 +104,7 @@ func buildPreview(b Backup, it Item, width, height int) (string, []job) {
 	default:
 		side, body := "local", lb
 		if it.L == nil {
-			side, body = "backup", rb
+			side, body = "remote", rb
 		}
 		sb.WriteString(dim.Render("only on "+side+":") + "\n\n" + string(body))
 	}
@@ -118,7 +118,7 @@ func diffSides(it Item, rel string, local, backup []byte, width int) string {
 		st   lipgloss.Style
 		data []byte
 	}
-	old, keep := side{"LOCAL", cyan, local}, side{"BACKUP", magenta, backup}
+	old, keep := side{"LOCAL", cyan, local}, side{"REMOTE", magenta, backup}
 	what := ""
 	switch it.Choice {
 	case Local:
@@ -201,7 +201,7 @@ func typeLines(b Backup, it Item) string {
 		sb.WriteString(dim.Render("local:  ") + fileType(b.Src, it.Path) + "\n")
 	}
 	if it.R != nil {
-		sb.WriteString(dim.Render("backup: ") + fileType(b.Dst, it.Path) + "\n")
+		sb.WriteString(dim.Render("remote: ") + fileType(b.Dst, it.Path) + "\n")
 	}
 	return sb.String()
 }

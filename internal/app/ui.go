@@ -132,7 +132,7 @@ func (m *model) summary(t *tab) string {
 	l := fmt.Sprintf("%d differ: %s", len(t.res.Items), strings.Join(left, dim.Render(" · ")))
 
 	var right []string
-	for _, a := range []string{"push", "pull", "del backup", "del local"} {
+	for _, a := range []string{"push", "pull", "del remote", "del local"} {
 		if n := acts[a]; n > 0 {
 			right = append(right, fmt.Sprintf("%d %s", n, actionColor(a).Render(a)))
 		}
@@ -461,7 +461,7 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		args := append(append([]string{}, m.edit[1:]...), msg.left, msg.right)
 		if filepath.Base(m.edit[0]) == "nvim" {
-			args = append(args, "-c", "1wincmd w | setlocal winbar=LOCAL | 2wincmd w | setlocal winbar=BACKUP | 1wincmd w")
+			args = append(args, "-c", "1wincmd w | setlocal winbar=LOCAL | 2wincmd w | setlocal winbar=REMOTE | 1wincmd w")
 		}
 		c := exec.Command(m.edit[0], args...)
 		return m, tea.ExecProcess(c, func(err error) tea.Msg {
@@ -661,7 +661,7 @@ func (m *model) keyMain(k string) tea.Cmd {
 		return m.move(1)
 	case "enter", " ":
 		if it.Choice == None {
-			m.status = yellow.Render("no pick for this file — choose with h (local) or l (backup)")
+			m.status = yellow.Render("no pick for this file — choose with h (local) or l (remote)")
 			return nil
 		}
 		it.Confirmed = !it.Confirmed
@@ -692,14 +692,14 @@ func (m *model) keyMain(k string) tea.Cmd {
 		}
 		side, word := Local, cyan.Render("LOCAL")
 		if k == "L" || k == "shift+right" {
-			side, word = Remote, magenta.Render("BACKUP")
+			side, word = Remote, magenta.Render("REMOTE")
 		}
 		for _, x := range t.res.Items {
 			x.Choice, x.Confirmed = side, true
 		}
 		m.status = fmt.Sprintf("all %d files → keep %s", len(t.res.Items), word)
 	case "e":
-		m.status = "opening…  (LEFT = local: whatever you save there is kept; RIGHT = backup, read-only copy)"
+		m.status = "opening…  (LEFT = local: whatever you save there is kept; RIGHT = remote, read-only copy)"
 		return editCmd(m.ti, t.b, *it)
 	}
 	return nil
@@ -723,7 +723,7 @@ func editCmd(ti int, b Backup, it Item) tea.Cmd {
 		}
 		right := ""
 		if err == nil {
-			right, err = temp("BACKUP", rdata)
+			right, err = temp("REMOTE", rdata)
 		}
 		left := b.Src.Path + it.Path
 		if err == nil {
@@ -780,7 +780,7 @@ func (m *model) openReview() tea.Cmd {
 			continue
 		}
 		var parts []string
-		for _, a := range []string{"push", "pull", "del backup", "del local"} {
+		for _, a := range []string{"push", "pull", "del remote", "del local"} {
 			if counts[a] > 0 {
 				parts = append(parts, fmt.Sprintf("%s %d", a, counts[a]))
 			}
@@ -1001,7 +1001,7 @@ func (m *model) View() string {
 		return m.page.View() + "\n" + dim.Render("j/k scroll")
 	}
 	t := m.tabs[m.ti]
-	info := dim.Render("LOCAL ") + showEndpoint(t.b.Src, cyan) + dim.Render("  ⇄  BACKUP ") + showEndpoint(t.b.Dst, magenta)
+	info := dim.Render("LOCAL ") + showEndpoint(t.b.Src, cyan) + dim.Render("  ⇄  REMOTE ") + showEndpoint(t.b.Dst, magenta)
 	if !t.scanning && t.res.Err == nil {
 		info += dim.Render(fmt.Sprintf("   %d · %d files", t.res.NL, t.res.NR))
 	}

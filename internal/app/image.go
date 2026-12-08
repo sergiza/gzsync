@@ -143,7 +143,7 @@ func imagePanel(lb, rb []byte, hasL, hasR bool, width, height int) string {
 		sides = append(sides, side{"LOCAL", lb})
 	}
 	if hasR {
-		sides = append(sides, side{"BACKUP", rb})
+		sides = append(sides, side{"REMOTE", rb})
 	}
 	if len(sides) == 0 {
 		return ""
@@ -158,7 +158,7 @@ func imagePanel(lb, rb []byte, hasL, hasR bool, width, height int) string {
 			lines = []string{red.Render(err.Error())}
 		}
 		label := cyan.Render(s.label)
-		if s.label == "BACKUP" {
+		if s.label == "REMOTE" {
 			label = magenta.Render(s.label)
 		}
 		cols[i] = append([]string{label}, lines...)

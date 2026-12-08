@@ -9,16 +9,16 @@ ignore = [".git", ".DS_Store", "Thumbs.db"]
 [[laptop]]
 name   = "docs"
 local  = "~/Documents/"
-backup = "user@server:backup/docs/"
+remote = "user@server:backup/docs/"
 
 [[laptop]]
 name   = "music"
 local  = "~/Music/"
-backup = "user@server:backup/music/"
+remote = "user@server:backup/music/"
 ignore = ["*.tmp"]
 
 # ── on the server: back up to a disk mounted on it ──────────────────────────
 [[server]]
 name   = "docs"
 local  = "~/backup/docs/"
-backup = "/mnt/external/docs/"
+remote = "/mnt/external/docs/"
