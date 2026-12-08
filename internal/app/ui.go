@@ -32,9 +32,9 @@ var (
 
 const (
 	onlyLocal = iota
-	onlyBackup
+	onlyRemote
 	localNewer
-	backupNewer
+	remoteNewer
 	sameDate
 )
 
@@ -43,16 +43,16 @@ func kind(it *Item) int {
 	case it.R == nil:
 		return onlyLocal
 	case it.L == nil:
-		return onlyBackup
+		return onlyRemote
 	}
-	return [...]int{sameDate, localNewer, backupNewer}[it.Newer()]
+	return [...]int{sameDate, localNewer, remoteNewer}[it.Newer()]
 }
 
 var kindGlyph = [...]string{
 	onlyLocal:   green.Render("+") + dim.Render("-"),
-	onlyBackup:  dim.Render("-") + green.Render("+"),
+	onlyRemote:  dim.Render("-") + green.Render("+"),
 	localNewer:  yellow.Render("↑") + dim.Render("-"),
-	backupNewer: dim.Render("-") + yellow.Render("↑"),
+	remoteNewer: dim.Render("-") + yellow.Render("↑"),
 	sameDate:    red.Render("≠≠"),
 }
 
@@ -957,7 +957,7 @@ func (m *model) listView(w, h int) string {
 		lines = append(notes(t), green.Render("✓ everything in sync"))
 	default:
 		lines = append(lines, notes(t)...)
-		lines = append(lines, dim.Render("  ✓ action     LB  file   (+ only there  ↑ newer)"))
+		lines = append(lines, dim.Render("  ✓ action     ")+cyan.Render("L")+magenta.Render("R")+dim.Render("  file   (+ only there  ↑ newer)"))
 		end := min(len(t.rows), t.off+m.listRows())
 		for _, r := range t.rows[t.off:end] {
 			if r.item < 0 {
