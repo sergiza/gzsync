@@ -1,4 +1,4 @@
-module github.com/sergiza/bsync
+module github.com/sergiza/gzsync
 
 go 1.26.0
 

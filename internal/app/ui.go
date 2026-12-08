@@ -709,7 +709,7 @@ func (m *model) keyMain(k string) tea.Cmd {
 func editCmd(ti int, b Backup, it Item) tea.Cmd {
 	return func() tea.Msg {
 		fail := func(err error) tea.Msg { return editReady{ti: ti, err: err} }
-		dir, err := os.MkdirTemp("", "bsync-edit-*")
+		dir, err := os.MkdirTemp("", "gzsync-edit-*")
 		if err != nil {
 			return fail(err)
 		}

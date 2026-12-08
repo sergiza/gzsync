@@ -185,7 +185,7 @@ func TestNoTraces(t *testing.T) {
 		t.Fatal("socket dir left behind")
 	}
 	home, _ := os.UserHomeDir()
-	for _, d := range []string{".local/state/bsync", ".cache/bsync", ".local/share/bsync"} {
+	for _, d := range []string{".local/state/gzsync", ".cache/gzsync", ".local/share/gzsync"} {
 		if _, err := os.Stat(filepath.Join(home, d)); !os.IsNotExist(err) {
 			t.Errorf("~/%s exists", d)
 		}

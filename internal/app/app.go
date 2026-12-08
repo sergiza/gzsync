@@ -1,4 +1,4 @@
-// Package app is bsync: review and sync backups, one tab per [[hostname]] entry in config.toml.
+// Package app is gzsync: review and sync backups, one tab per [[hostname]] entry in config.toml.
 package app
 
 import (
@@ -10,9 +10,9 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 )
 
-// Main runs bsync. usage: bsync [-c config.toml] [tab]
+// Main runs gzsync. usage: gzsync [-c config.toml] [tab]
 func Main() {
-	cfgFlag := flag.String("c", "", "config file (default: $BSYNC_CONFIG, config.toml next to the binary, or ~/.config/bsync/)")
+	cfgFlag := flag.String("c", "", "config file (default: $GZSYNC_CONFIG, config.toml next to the binary, or ~/.config/gzsync/)")
 	flag.Parse()
 
 	for _, dep := range []string{"rsync", "ssh"} {
@@ -46,6 +46,6 @@ func Main() {
 }
 
 func fail(msg string) {
-	fmt.Fprintln(os.Stderr, "bsync:", msg)
+	fmt.Fprintln(os.Stderr, "gzsync:", msg)
 	os.Exit(1)
 }

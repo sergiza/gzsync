@@ -32,9 +32,9 @@ var (
 	imgSent  []uint32
 )
 
-// $BSYNC_IMAGES=0/1 forces it
+// $GZSYNC_IMAGES=0/1 forces it
 func detectImages() bool {
-	switch os.Getenv("BSYNC_IMAGES") {
+	switch os.Getenv("GZSYNC_IMAGES") {
 	case "0":
 		return false
 	case "1":

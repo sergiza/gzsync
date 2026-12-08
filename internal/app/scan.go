@@ -30,7 +30,7 @@ var (
 
 func initSSH() {
 	sshBase = []string{"-o", "BatchMode=yes"}
-	dir, err := os.MkdirTemp("", "bsync-ssh-")
+	dir, err := os.MkdirTemp("", "gzsync-ssh-")
 	if err != nil {
 		return
 	}

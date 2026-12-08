@@ -1,13 +1,13 @@
-# bsync
+# gzsync
 
 A TUI to review and run multiple rsyncs.
 
-![bsync](screenshot.png)
+![gzsync](screenshot.png)
 
 ```sh
-go install github.com/sergiza/bsync@latest
-mkdir -p ~/.config/bsync && curl -o ~/.config/bsync/config.toml \
-  https://raw.githubusercontent.com/sergiza/bsync/main/config.toml.example
+go install github.com/sergiza/gzsync@latest
+mkdir -p ~/.config/gzsync && curl -o ~/.config/gzsync/config.toml \
+  https://raw.githubusercontent.com/sergiza/gzsync/main/config.toml.example
 ```
 
 <details>

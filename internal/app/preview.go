@@ -135,7 +135,7 @@ func diffSides(it Item, rel string, local, backup []byte, width int) string {
 }
 
 func diffText(rel, oldName, newName string, old, new []byte, width int) string {
-	dir, err := os.MkdirTemp("", "bsync-prev-*")
+	dir, err := os.MkdirTemp("", "gzsync-prev-*")
 	if err != nil {
 		return err.Error()
 	}

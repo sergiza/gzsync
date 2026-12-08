@@ -1,5 +1,5 @@
 package main
 
-import "github.com/sergiza/bsync/internal/app"
+import "github.com/sergiza/gzsync/internal/app"
 
 func main() { app.Main() }

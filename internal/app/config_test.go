@@ -66,7 +66,7 @@ func TestConfigPerMachine(t *testing.T) {
 	os.WriteFile(p, []byte(testCfg), 0o644)
 	home, _ := os.UserHomeDir()
 
-	t.Setenv("BSYNC_SELF", "pc")
+	t.Setenv("GZSYNC_SELF", "pc")
 	c, err := loadConfig(p)
 	if err != nil {
 		t.Fatal(err)
@@ -77,7 +77,7 @@ func TestConfigPerMachine(t *testing.T) {
 		t.Fatalf("on pc: %+v", c.Backups)
 	}
 
-	t.Setenv("BSYNC_SELF", "lab")
+	t.Setenv("GZSYNC_SELF", "lab")
 	if c, err = loadConfig(p); err != nil {
 		t.Fatal(err)
 	}
@@ -86,7 +86,7 @@ func TestConfigPerMachine(t *testing.T) {
 		t.Fatalf("on lab: %+v", c.Backups)
 	}
 
-	t.Setenv("BSYNC_SELF", "elsewhere")
+	t.Setenv("GZSYNC_SELF", "elsewhere")
 	if _, err := loadConfig(p); err == nil || !strings.Contains(err.Error(), "[[lab]], [[pc]]") {
 		t.Fatalf("unknown machine should list the sections, got %v", err)
 	}
@@ -107,7 +107,7 @@ func TestRepoConfigLoads(t *testing.T) {
 			continue // edit, ignore
 		}
 		n++
-		t.Setenv("BSYNC_SELF", self)
+		t.Setenv("GZSYNC_SELF", self)
 		if _, err := loadConfig(p); err != nil {
 			t.Fatalf("%s as %s: %v", p, self, err)
 		}
@@ -118,7 +118,7 @@ func TestRepoConfigLoads(t *testing.T) {
 }
 
 func TestConfigUnknownKeys(t *testing.T) {
-	t.Setenv("BSYNC_SELF", "pc")
+	t.Setenv("GZSYNC_SELF", "pc")
 	for name, body := range map[string]string{
 		"typo in my tab":      "[[pc]]\nname='a'\nlocl='~/a'\nremote='~/b'\n",
 		"typo in other's tab": "[[pc]]\nname='a'\nlocal='~/a'\nremote='~/b'\n[[lab]]\nname='x'\nremte='y'\n",

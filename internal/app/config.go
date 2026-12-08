@@ -27,7 +27,7 @@ type Config struct {
 }
 
 func findConfig(flagPath string) (string, error) {
-	for _, p := range []string{flagPath, os.Getenv("BSYNC_CONFIG")} {
+	for _, p := range []string{flagPath, os.Getenv("GZSYNC_CONFIG")} {
 		if p != "" {
 			return p, nil
 		}
@@ -39,7 +39,7 @@ func findConfig(flagPath string) (string, error) {
 		}
 	}
 	if dir, err := os.UserConfigDir(); err == nil {
-		cands = append(cands, filepath.Join(dir, "bsync", "config.toml"))
+		cands = append(cands, filepath.Join(dir, "gzsync", "config.toml"))
 	}
 	for _, c := range cands {
 		if _, err := os.Stat(c); err == nil {
@@ -50,7 +50,7 @@ func findConfig(flagPath string) (string, error) {
 }
 
 func selfName() string {
-	if s := os.Getenv("BSYNC_SELF"); s != "" {
+	if s := os.Getenv("GZSYNC_SELF"); s != "" {
 		return s
 	}
 	h, _ := os.Hostname()
@@ -180,7 +180,7 @@ func loadConfig(path string) (*Config, error) {
 			machines = append(machines, "[["+k+"]]")
 		}
 		sort.Strings(machines)
-		return nil, fmt.Errorf("%s has no [[%s]] tabs (it has %s); set $BSYNC_SELF to use another",
+		return nil, fmt.Errorf("%s has no [[%s]] tabs (it has %s); set $GZSYNC_SELF to use another",
 			path, c.Self, strings.Join(machines, ", "))
 	}
 	c.Backups = bs
