@@ -1,0 +1,24 @@
+# Each [[name]] section only applies on the machine whose hostname is `name`,
+# so one file can be shared across machines with different setups.
+# Each entry is a tab.
+
+edit   = "nvim -d"     # `e` runs: <edit> LOCAL BACKUP
+ignore = [".git", ".DS_Store", "Thumbs.db"]
+
+# ── on the laptop: back up to the server over ssh ───────────────────────────
+[[laptop]]
+name   = "docs"
+local  = "~/Documents/"
+backup = "user@server:backup/docs/"
+
+[[laptop]]
+name   = "music"
+local  = "~/Music/"
+backup = "user@server:backup/music/"
+ignore = ["*.tmp"]
+
+# ── on the server: back up to a disk mounted on it ──────────────────────────
+[[server]]
+name   = "docs"
+local  = "~/backup/docs/"
+backup = "/mnt/external/docs/"
