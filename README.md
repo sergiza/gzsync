@@ -4,6 +4,8 @@ A TUI to review and run multiple rsyncs.
 
 ![gzsync](screenshot.png)
 
+## Install
+
 ```sh
 go install github.com/sergiza/gzsync@latest
 mkdir -p ~/.config/gzsync && curl -o ~/.config/gzsync/config.toml \
@@ -18,7 +20,11 @@ mkdir -p ~/.config/gzsync && curl -o ~/.config/gzsync/config.toml \
 
 </details>
 
-## keybinds
+## Config
+
+`~/.config/gzsync/config.toml` is where you set up the tabs: each `[[hostname]]` entry is a tab, and only applies on the machine with that hostname, so one file can be shared across machines.
+
+## Keybinds
 
 | keep | |
 |---|---|
